@@ -3,14 +3,18 @@ import Servicos from "@/components/Servicos";
 import Footer from "@/components/Footer"
 
 import SocialLinks from "@/components/SocialLinks"; 
-import fachadaBarbearia from "../../public/FachadaBarbearia.jpg"
+import ImageCarousel from "@/components/ImageCarousel";
+import cortando from "../../public/barbearia_cortando.jpg";
+import salao from "../../public/barbearia_salao.jpg";
+import dentro from "../../public/barbearia_dentro.jpg";
+
+
 
 import { FiCalendar, FiClock  } from "react-icons/fi";
 import { MdKeyboardDoubleArrowDown, MdLocationPin } from "react-icons/md";
 import { BsFillTelephoneFill } from "react-icons/bs";
 
 import Link from "next/link";
-import Image from "next/image";
 
 
 export default function Home() {
@@ -20,12 +24,18 @@ export default function Home() {
     { icon: FiClock, text: '9:00 - 16:00' },
   ];
 
+  const aboutImages = [
+    { src: cortando, alt: 'Foto de um homem cortando o cabelo na Barbearia' },
+    { src: salao, alt: 'Foto da fachada da Barbearia' },
+    { src: dentro, alt: 'Foto de dentro da Barbearia' },
+  ];
+
   return (
     <div className="min-h-screen">
       <main>
         <Header/>
         
-        <section id="home" className="flex flex-col h-dvh text-white bg-[url(../../public/BarberChairBackground.jpg)] bg-cover bg-center rounded-b-2xl">
+        <section id="home" className="flex flex-col h-dvh text-white bg-[url('/barbearia_salao_back.jpg')] bg-cover bg-center rounded-b-2xl">
           <div className="flex flex-col items-center justify-center flex-grow p-4">
             <h2 className="text-xl sm:text-2xl mb-[-20px] sm:mb-[-30px]">Barbearia</h2>
             <h1 className="carnivalee text-7xl sm:text-[10rem] text-center">BarberClub</h1>
@@ -62,13 +72,8 @@ export default function Home() {
             <SocialLinks className="justify-center md:justify-start" />
           </div>
           
-          <div className="w-full md:w-[50%] flex justify-center h-64 md:h-full">
-            <Image 
-              className="rounded-2xl object-cover" 
-              src={fachadaBarbearia} 
-              alt="Fachada da Barbearia"
-              sizes="(max-width: 768px) 80vw, 50vw" 
-            />
+          <div className="w-full md:w-[50%] flex justify-center">
+            <ImageCarousel images={aboutImages} />
           </div>
         </section>
         
